@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MaisonShairo</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--black:#0a0a0a;--dark:#111;--dark2:#1a1a1a;--red:#c0392b;--red2:#e74c3c;--red-dark:#922b21;--gold:#c9a84c;--white:#f5f0eb;--gray:#888}
+body{background:var(--black);color:var(--white);font-family:'Inter',sans-serif;overflow-x:hidden}
+button{font-family:'Inter',sans-serif;cursor:pointer}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;display:flex;align-items:center;justify-content:space-between;padding:0 3rem;height:70px;background:rgba(10,10,10,0.97);border-bottom:1px solid #2a2a2a}
+.logo{font-family:'Noto Serif JP',serif;font-size:1.4rem;letter-spacing:0.15em;color:var(--white);background:none;border:none}
+.logo span{color:var(--red)}
+.nav-links{display:flex;gap:0.4rem;list-style:none;align-items:center}
+.nav-btn{padding:0.45rem 1.2rem;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray);border:1px solid transparent;background:transparent;border-radius:20px;transition:all 0.25s;font-family:'Inter',sans-serif}
+.nav-btn:hover{color:var(--white);border-color:#444}
+.nav-btn.active{color:var(--white);border-color:#555;background:#1a1a1a}
+.nav-cta{background:var(--red)!important;color:#fff!important;border-color:var(--red)!important}
+.nav-cta:hover{background:var(--red2)!important;border-color:var(--red2)!important}
+
+/* PAGES */
+.page{display:none;min-height:100vh;padding-top:70px}
+.page.active{display:block}
+#home{padding-top:0}
+
+/* HERO */
+.hero{height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=1600&q=85');background-size:cover;background-position:center;filter:brightness(0.28)}
+.hero-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
+.hero-jp{font-family:'Noto Serif JP',serif;font-size:5rem;color:rgba(192,57,43,0.25);letter-spacing:0.3em;margin-bottom:-2rem;line-height:1}
+.hero-title{font-family:'Noto Serif JP',serif;font-size:3.2rem;font-weight:300;letter-spacing:0.25em;margin-bottom:0.5rem}
+.hero-subtitle{font-size:0.8rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--gold);margin-bottom:2rem}
+.hero-line{width:60px;height:1px;background:var(--red);margin:0 auto 2rem}
+.hero-desc{max-width:480px;font-size:0.9rem;line-height:1.9;color:rgba(245,240,235,0.65);margin-bottom:3rem}
+.btn-primary{background:var(--red);color:#fff;border:none;padding:0.9rem 2.5rem;font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;transition:background 0.3s;border-radius:25px}
+.btn-primary:hover{background:var(--red2)}
+.btn-outline{background:transparent;color:var(--white);border:1px solid rgba(245,240,235,0.4);padding:0.9rem 2.5rem;font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;transition:all 0.3s;border-radius:25px;margin-left:1rem}
+.btn-outline:hover{border-color:var(--white);background:rgba(255,255,255,0.05)}
+
+/* SECTIONS */
+.section{padding:5rem 3rem}
+.section-header{text-align:center;margin-bottom:4rem}
+.section-tag{font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--red);margin-bottom:1rem;display:block}
+.section-title{font-family:'Noto Serif JP',serif;font-size:2.2rem;font-weight:300;letter-spacing:0.15em;margin-bottom:1rem}
+.section-line{width:40px;height:2px;background:var(--red);margin:1rem auto}
+.section-sub{color:rgba(245,240,235,0.5);font-size:0.85rem;line-height:1.8;max-width:500px;margin:0 auto}
+.red-line{width:100%;height:1px;background:linear-gradient(to right,transparent,var(--red),transparent)}
+
+/* FOOD GRID */
+.hero-food-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;max-width:1100px;margin:0 auto}
+.hfg-item{position:relative;overflow:hidden;aspect-ratio:3/4;border-radius:4px}
+.hfg-item img{width:100%;height:100%;object-fit:cover;display:block}
+.hfg-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.85) 0%,transparent 55%)}
+.hfg-info{position:absolute;bottom:1.2rem;left:1.2rem}
+.hfg-cat{font-size:0.62rem;letter-spacing:0.2em;color:var(--red);text-transform:uppercase;margin-bottom:0.3rem}
+.hfg-name{font-family:'Noto Serif JP',serif;font-size:1rem;letter-spacing:0.08em}
+
+/* SOBRE */
+.sobre-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;max-width:1100px;margin:0 auto}
+.sobre-img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:2px}
+.sobre-img-wrap{position:relative}
+.sobre-img-accent{position:absolute;top:-1rem;left:-1rem;right:1rem;bottom:1rem;border:1px solid var(--red);z-index:-1;border-radius:2px}
+.sobre-tag{font-size:0.65rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--red);margin-bottom:1rem;display:block}
+.sobre-title{font-family:'Noto Serif JP',serif;font-size:2rem;font-weight:300;letter-spacing:0.1em;line-height:1.5;margin-bottom:1.5rem}
+.sobre-text{color:rgba(245,240,235,0.6);font-size:0.88rem;line-height:2;margin-bottom:1.2rem}
+.sobre-stats{display:flex;gap:2rem;margin-top:2rem;padding-top:2rem;border-top:1px solid #2a2a2a}
+.stat-num{font-family:'Noto Serif JP',serif;font-size:1.8rem;color:var(--gold);display:block}
+.stat-label{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gray)}
+
+/* CARDAPIO */
+.filter-bar{display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap;margin-bottom:3rem}
+.filter-btn{background:transparent;border:1px solid #333;color:var(--gray);padding:0.45rem 1.3rem;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;transition:all 0.3s;border-radius:20px}
+.filter-btn:hover,.filter-btn.active{background:var(--red);border-color:var(--red);color:#fff}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5rem;max-width:1200px;margin:0 auto}
+.menu-card{background:var(--dark2);border:1px solid #222;border-radius:8px;overflow:hidden}
+.menu-card-img-wrap{width:100%;height:200px;overflow:hidden}
+.menu-card-img{width:100%;height:100%;object-fit:cover;display:block}
+.menu-card-body{padding:1.2rem}
+.menu-card-cat{font-size:0.62rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--red);margin-bottom:0.4rem}
+.menu-card-name{font-family:'Noto Serif JP',serif;font-size:1.05rem;letter-spacing:0.08em;margin-bottom:0.5rem}
+.menu-card-desc{font-size:0.78rem;color:var(--gray);line-height:1.7;margin-bottom:0.8rem}
+.menu-card-price{font-size:1rem;color:var(--gold);font-weight:500}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,0.92);align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal-inner{background:var(--dark2);border:1px solid #333;max-width:600px;width:90%;max-height:88vh;overflow-y:auto;border-radius:8px;position:relative}
+.modal-img{width:100%;height:280px;object-fit:cover}
+.modal-body{padding:2rem}
+.modal-cat{font-size:0.65rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--red);margin-bottom:0.6rem}
+.modal-name{font-family:'Noto Serif JP',serif;font-size:1.6rem;font-weight:300;letter-spacing:0.1em;margin-bottom:0.3rem}
+.modal-price{font-size:1.2rem;color:var(--gold);margin-bottom:1rem}
+.modal-desc{color:rgba(245,240,235,0.7);font-size:0.88rem;line-height:2;margin-bottom:1.5rem}
+.modal-ing-title{font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--red);margin-bottom:0.8rem;border-top:1px solid #2a2a2a;padding-top:1.2rem}
+.modal-ing-list{display:flex;flex-wrap:wrap;gap:0.5rem}
+.ing-tag{background:#1e1e1e;border:1px solid #333;color:rgba(245,240,235,0.6);font-size:0.72rem;padding:0.3rem 0.8rem;border-radius:20px}
+.modal-close{position:absolute;top:1rem;right:1rem;background:var(--red);border:none;color:#fff;width:36px;height:36px;border-radius:50%;font-size:1rem;z-index:10;display:flex;align-items:center;justify-content:center}
+.modal-close:hover{background:var(--red2)}
+
+/* UNIDADES */
+.units-slider{max-width:1100px;margin:0 auto;position:relative;padding:0 2rem}
+.units-track-wrap{overflow:hidden}
+.units-track{display:flex;gap:1.5rem;transition:transform 0.4s ease}
+.unit-card{background:var(--dark2);border:1px solid #222;border-radius:8px;overflow:hidden;min-width:0}
+.unit-icon-wrap{height:140px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1a0a08,#2a1010);position:relative;overflow:hidden}
+.unit-icon-wrap::after{content:attr(data-jp);position:absolute;font-family:'Noto Serif JP',serif;font-size:4rem;color:rgba(192,57,43,0.18);letter-spacing:0.2em}
+.unit-icon{width:52px;height:52px;background:var(--red-dark);border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:1}
+.unit-icon svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.unit-body{padding:1.4rem}
+.unit-name{font-family:'Noto Serif JP',serif;font-size:1rem;letter-spacing:0.08em;margin-bottom:0.3rem}
+.unit-badge{font-size:0.6rem;letter-spacing:0.2em;color:var(--red);text-transform:uppercase;margin-bottom:1rem;display:block}
+.unit-info{display:flex;flex-direction:column;gap:0.6rem}
+.unit-row{display:flex;gap:0.6rem;align-items:flex-start;font-size:0.77rem;color:rgba(245,240,235,0.6)}
+.unit-row svg{width:14px;height:14px;flex-shrink:0;margin-top:2px;stroke:var(--red);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.slider-btn{position:absolute;top:40%;transform:translateY(-50%);background:var(--red);border:none;color:#fff;width:38px;height:38px;border-radius:50%;font-size:1rem;display:flex;align-items:center;justify-content:center;z-index:10;transition:background 0.3s}
+.slider-btn:hover{background:var(--red2)}
+.slider-btn.prev{left:-6px}
+.slider-btn.next{right:-6px}
+.slider-dots{display:flex;justify-content:center;gap:0.5rem;margin-top:1.5rem}
+.dot{width:8px;height:8px;border-radius:50%;background:#333;border:none;transition:background 0.3s}
+.dot.active{background:var(--red)}
+
+/* CONTATO */
+.contato-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;max-width:1000px;margin:0 auto;align-items:start}
+.contato-item{display:flex;gap:1rem;margin-bottom:1.5rem;align-items:flex-start}
+.contato-icon{width:40px;height:40px;background:var(--red-dark);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.contato-icon svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.contato-label{font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--red);margin-bottom:0.3rem}
+.contato-val{font-size:0.88rem;color:rgba(245,240,235,0.7);line-height:1.7}
+.contato-form{display:flex;flex-direction:column;gap:1rem}
+.contato-form input,.contato-form textarea,.contato-form select{background:var(--dark2);border:1px solid #2a2a2a;color:var(--white);padding:0.9rem 1rem;font-size:0.85rem;border-radius:6px;font-family:inherit;transition:border-color 0.3s;width:100%;outline:none}
+.contato-form input:focus,.contato-form textarea:focus,.contato-form select:focus{border-color:var(--red)}
+.contato-form select option{background:var(--dark2)}
+.contato-form textarea{height:120px;resize:vertical}
+
+/* FOOTER */
+footer{background:#080808;border-top:1px solid #1a1a1a;padding:3rem;text-align:center}
+.footer-logo{font-family:'Noto Serif JP',serif;font-size:1.6rem;letter-spacing:0.2em;background:none;border:none;color:var(--white);margin-bottom:0.5rem;display:block;margin:0 auto 0.5rem}
+.footer-logo span{color:var(--red)}
+.footer-jp{color:rgba(192,57,43,0.3);font-family:'Noto Serif JP',serif;font-size:1rem;letter-spacing:0.3em;margin-bottom:1.5rem;display:block}
+.footer-links{display:flex;gap:1.5rem;justify-content:center;margin-bottom:1.5rem;flex-wrap:wrap}
+.footer-btn{color:var(--gray);font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;background:none;border:none;transition:color 0.3s}
+.footer-btn:hover{color:var(--red)}
+.footer-copy{font-size:0.72rem;color:#444;letter-spacing:0.1em}
+
+@media(max-width:900px){
+  nav{padding:0 1.5rem}
+  .nav-links{display:none}
+  .hero-title{font-size:2rem}
+  .hero-jp{font-size:3rem}
+  .section{padding:3rem 1.5rem}
+  .sobre-grid,.contato-grid{grid-template-columns:1fr}
+  .sobre-img-accent{display:none}
+  .hero-food-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <button class="logo" onclick="showPage('home')">Maison<span>Shairo</span></button>
+  <ul class="nav-links">
+    <li><button class="nav-btn active" id="nav-home" onclick="showPage('home',this)">Início</button></li>
+    <li><button class="nav-btn" id="nav-sobre" onclick="showPage('sobre',this)">Sobre</button></li>
+    <li><button class="nav-btn" id="nav-cardapio" onclick="showPage('cardapio',this)">Cardápio</button></li>
+    <li><button class="nav-btn" id="nav-unidades" onclick="showPage('unidades',this)">Unidades</button></li>
+    <li><button class="nav-btn nav-cta" id="nav-contato" onclick="showPage('contato',this)">Reservas</button></li>
+  </ul>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="page active">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-jp">料理</div>
+      <h1 class="hero-title">MaisonShairo</h1>
+      <p class="hero-subtitle">Alta Gastronomia Japonesa · São Paulo</p>
+      <div class="hero-line"></div>
+      <p class="hero-desc">Uma jornada sensorial pela autêntica culinária japonesa, onde tradição e sofisticação se encontram em cada prato.</p>
+      <div>
+        <button class="btn-primary" onclick="showPage('cardapio')">Ver Cardápio</button>
+        <button class="btn-outline" onclick="showPage('sobre')">Nossa História</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" style="background:var(--dark)">
+    <div class="section-header">
+      <span class="section-tag">Experiência Gastronômica</span>
+      <h2 class="section-title">Destaques da Casa</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="hero-food-grid">
+      <div class="hfg-item" onclick="showPage('cardapio')" style="cursor:pointer">
+        <img src="https://images.unsplash.com/photo-1617196034183-421b4040ed20?w=500&q=80" alt="Nigiri Sake">
+        <div class="hfg-overlay"></div>
+        <div class="hfg-info"><p class="hfg-cat">Sushi</p><p class="hfg-name">Nigiri Sake</p></div>
+      </div>
+      <div class="hfg-item" onclick="showPage('cardapio')" style="cursor:pointer">
+        <img src="https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=500&q=80" alt="Ramen">
+        <div class="hfg-overlay"></div>
+        <div class="hfg-info"><p class="hfg-cat">Ramen</p><p class="hfg-name">Tonkotsu Shairo</p></div>
+      </div>
+      <div class="hfg-item" onclick="showPage('cardapio')" style="cursor:pointer">
+        <img src="https://images.unsplash.com/photo-1580822184713-fc5400e7fe10?w=500&q=80" alt="Sashimi">
+        <div class="hfg-overlay"></div>
+        <div class="hfg-info"><p class="hfg-cat">Sashimi</p><p class="hfg-name">Moriawase Premium</p></div>
+      </div>
+      <div class="hfg-item" onclick="showPage('cardapio')" style="cursor:pointer">
+        <img src="https://images.unsplash.com/photo-1611143669185-af224c5e3252?w=500&q=80" alt="Omakase">
+        <div class="hfg-overlay"></div>
+        <div class="hfg-info"><p class="hfg-cat">Especial</p><p class="hfg-name">Omakase Premium</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="red-line"></div>
+  <section class="section" style="background:var(--black);text-align:center">
+    <p style="font-family:'Noto Serif JP',serif;font-size:1.4rem;font-weight:300;letter-spacing:0.2em;color:rgba(245,240,235,0.45);max-width:600px;margin:0 auto;line-height:2.2">
+      "料理は愛情表現です"<br>
+      <span style="font-size:0.75rem;letter-spacing:0.15em;color:var(--gray)">"Cozinhar é uma expressão de amor"</span>
+    </p>
+  </section>
+
+  <footer>
+    <button class="footer-logo" onclick="showPage('home')">Maison<span>Shairo</span></button>
+    <span class="footer-jp">日本料理</span>
+    <div class="footer-links">
+      <button class="footer-btn" onclick="showPage('home')">Início</button>
+      <button class="footer-btn" onclick="showPage('sobre')">Sobre</button>
+      <button class="footer-btn" onclick="showPage('cardapio')">Cardápio</button>
+      <button class="footer-btn" onclick="showPage('unidades')">Unidades</button>
+      <button class="footer-btn" onclick="showPage('contato')">Contato</button>
+    </div>
+    <p class="footer-copy">© 2024 MaisonShairo · Todos os direitos reservados</p>
+  </footer>
+</div>
+
+<!-- SOBRE -->
+<div id="sobre" class="page">
+  <section class="section" style="background:var(--black)">
+    <div class="section-header">
+      <span class="section-tag">Nossa Essência</span>
+      <h2 class="section-title">A Arte da Culinária Japonesa</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="sobre-grid">
+      <div class="sobre-img-wrap">
+        <img src="https://images.unsplash.com/photo-1514190051997-0f6f39ca5cde?w=700&q=80" class="sobre-img" alt="Ambiente MaisonShairo">
+        <div class="sobre-img-accent"></div>
+      </div>
+      <div>
+        <span class="sobre-tag">Nossa História · 歴史</span>
+        <h3 class="sobre-title">Tradição que atravessa gerações</h3>
+        <p class="sobre-text">O MaisonShairo nasceu de uma paixão profunda pela culinária japonesa e pelo desejo de trazer a São Paulo uma experiência gastronômica que honre a tradição milenar do Japão.</p>
+        <p class="sobre-text">Fundado por chefs que treinaram em Tóquio e Osaka, cada prato é preparado com técnica apurada, ingredientes premium e o respeito que a culinária japonesa merece.</p>
+        <p class="sobre-text">Nossa filosofia <em style="color:var(--gold)">Omotenashi</em> — a arte japonesa da hospitalidade — permeia cada detalhe da experiência, do ambiente à cozinha.</p>
+        <div class="sobre-stats">
+          <div style="text-align:center"><span class="stat-num">15+</span><span class="stat-label">Anos</span></div>
+          <div style="text-align:center"><span class="stat-num">5</span><span class="stat-label">Unidades</span></div>
+          <div style="text-align:center"><span class="stat-num">80+</span><span class="stat-label">Pratos</span></div>
+          <div style="text-align:center"><span class="stat-num">2</span><span class="stat-label">Chef Estrelas</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="red-line"></div>
+  <section class="section" style="background:var(--dark)">
+    <div class="section-header">
+      <span class="section-tag">Nossos Mestres · 料理人</span>
+      <h2 class="section-title">Os Itamae da Casa</h2>
+      <div class="section-line"></div>
+      <p class="section-sub">Formados nas melhores escolas de culinária do Japão, nossos chefs trazem décadas de experiência e dedicação à arte do sushi.</p>
+    </div>
+    <div style="max-width:700px;margin:0 auto;background:var(--dark2);border:1px solid #2a2a2a;border-radius:8px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr">
+      <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=500&q=80" style="width:100%;height:320px;object-fit:cover;filter:grayscale(15%)" alt="Chefs">
+      <div style="padding:2rem;display:flex;flex-direction:column;justify-content:center">
+        <span style="font-size:0.62rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--red);margin-bottom:0.8rem;display:block">Liderança · リーダーシップ</span>
+        <h4 style="font-family:'Noto Serif JP',serif;font-size:1.2rem;font-weight:300;letter-spacing:0.08em;margin-bottom:1rem">Chef Kenji Shairo<br><span style="font-size:0.85rem;color:var(--gray)">& Equipe</span></h4>
+        <p style="font-size:0.8rem;color:rgba(245,240,235,0.6);line-height:1.9">Treinados em Tóquio, Kyoto e Osaka, nossos itamae trazem o rigor e a sensibilidade da culinária japonesa autêntica para cada criação.</p>
+        <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid #2a2a2a">
+          <p style="font-family:'Noto Serif JP',serif;font-size:0.9rem;color:var(--gold);letter-spacing:0.1em">"A perfeição está nos detalhes invisíveis."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="red-line"></div>
+  <section class="section" style="background:var(--black);text-align:center">
+    <div class="section-header">
+      <span class="section-tag">O Ambiente · 環境</span>
+      <h2 class="section-title">Nosso Espaço</h2>
+      <div class="section-line"></div>
+    </div>
+    <div style="max-width:900px;margin:0 auto">
+      <img src="https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=900&q=80" style="width:100%;height:420px;object-fit:cover;border-radius:8px" alt="Ambiente">
+      <p style="margin-top:2rem;color:rgba(245,240,235,0.6);font-size:0.88rem;line-height:2;max-width:600px;margin:2rem auto 0">Um ambiente sofisticado que une a arquitetura japonesa tradicional com o design contemporâneo. Cada detalhe foi pensado para criar uma experiência imersiva e memorável.</p>
+    </div>
+  </section>
+  <footer>
+    <button class="footer-logo" onclick="showPage('home')">Maison<span>Shairo</span></button>
+    <span class="footer-jp">日本料理</span>
+    <div class="footer-links">
+      <button class="footer-btn" onclick="showPage('home')">Início</button>
+      <button class="footer-btn" onclick="showPage('sobre')">Sobre</button>
+      <button class="footer-btn" onclick="showPage('cardapio')">Cardápio</button>
+      <button class="footer-btn" onclick="showPage('unidades')">Unidades</button>
+      <button class="footer-btn" onclick="showPage('contato')">Contato</button>
+    </div>
+    <p class="footer-copy">© 2024 MaisonShairo · Todos os direitos reservados</p>
+  </footer>
+</div>
+
+<!-- CARDAPIO -->
+<div id="cardapio" class="page">
+  <section class="section" style="background:var(--black)">
+    <div class="section-header">
+      <span class="section-tag">菜単 · Menu</span>
+      <h2 class="section-title">Nosso Cardápio</h2>
+      <div class="section-line"></div>
+      <p class="section-sub">Clique sobre o prato para ver ingredientes e detalhes completos.</p>
+    </div>
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterMenu('todos',this)">Todos</button>
+      <button class="filter-btn" onclick="filterMenu('entrada',this)">Entradas</button>
+      <button class="filter-btn" onclick="filterMenu('sushi',this)">Sushi & Sashimi</button>
+      <button class="filter-btn" onclick="filterMenu('quente',this)">Pratos Quentes</button>
+      <button class="filter-btn" onclick="filterMenu('bebida',this)">Bebidas</button>
+      <button class="filter-btn" onclick="filterMenu('doce',this)">Sobremesas</button>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </section>
+  <footer>
+    <button class="footer-logo" onclick="showPage('home')">Maison<span>Shairo</span></button>
+    <span class="footer-jp">日本料理</span>
+    <div class="footer-links">
+      <button class="footer-btn" onclick="showPage('home')">Início</button>
+      <button class="footer-btn" onclick="showPage('sobre')">Sobre</button>
+      <button class="footer-btn" onclick="showPage('cardapio')">Cardápio</button>
+      <button class="footer-btn" onclick="showPage('unidades')">Unidades</button>
+      <button class="footer-btn" onclick="showPage('contato')">Contato</button>
+    </div>
+    <p class="footer-copy">© 2024 MaisonShairo · Todos os direitos reservados</p>
+  </footer>
+</div>
+
+<!-- UNIDADES -->
+<div id="unidades" class="page">
+  <section class="section" style="background:var(--black)">
+    <div class="section-header">
+      <span class="section-tag">Nossas Unidades · 店舗</span>
+      <h2 class="section-title">Encontre-nos em São Paulo</h2>
+      <div class="section-line"></div>
+      <p class="section-sub">5 unidades espalhadas pela cidade. Use as setas para navegar.</p>
+    </div>
+    <div class="units-slider">
+      <button class="slider-btn prev" onclick="slideUnits(-1)">&#8592;</button>
+      <div class="units-track-wrap">
+        <div class="units-track" id="unitsTrack"></div>
+      </div>
+      <button class="slider-btn next" onclick="slideUnits(1)">&#8594;</button>
+      <div class="slider-dots" id="unitDots"></div>
+    </div>
+  </section>
+  <footer>
+    <button class="footer-logo" onclick="showPage('home')">Maison<span>Shairo</span></button>
+    <span class="footer-jp">日本料理</span>
+    <div class="footer-links">
+      <button class="footer-btn" onclick="showPage('home')">Início</button>
+      <button class="footer-btn" onclick="showPage('sobre')">Sobre</button>
+      <button class="footer-btn" onclick="showPage('cardapio')">Cardápio</button>
+      <button class="footer-btn" onclick="showPage('unidades')">Unidades</button>
+      <button class="footer-btn" onclick="showPage('contato')">Contato</button>
+    </div>
+    <p class="footer-copy">© 2024 MaisonShairo · Todos os direitos reservados</p>
+  </footer>
+</div>
+
+<!-- CONTATO -->
+<div id="contato" class="page">
+  <section class="section" style="background:var(--black)">
+    <div class="section-header">
+      <span class="section-tag">Reservas · 予約</span>
+      <h2 class="section-title">Faça Sua Reserva</h2>
+      <div class="section-line"></div>
+      <p class="section-sub">Reserve sua mesa e vivencie uma experiência gastronômica inesquecível.</p>
+    </div>
+    <div class="contato-grid">
+      <div>
+        <h3 style="font-family:'Noto Serif JP',serif;font-size:1.4rem;font-weight:300;letter-spacing:0.1em;margin-bottom:1.5rem">Informações</h3>
+        <div class="contato-item">
+          <div class="contato-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013 5.18 2 2 0 015 3h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L9.09 10.91a16 16 0 006 6z"/></svg></div>
+          <div><p class="contato-label">Telefone</p><p class="contato-val">(11) 3060-1402<br>(11) 99800-1402</p></div>
+        </div>
+        <div class="contato-item">
+          <div class="contato-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div><p class="contato-label">E-mail</p><p class="contato-val">reservas@maisonshairo.com.br</p></div>
+        </div>
+        <div class="contato-item">
+          <div class="contato-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div><p class="contato-label">Horários</p><p class="contato-val">Ter–Dom: 12h–15h · 19h–23h</p></div>
+        </div>
+        <div style="margin-top:1.5rem;padding:1.2rem;background:var(--dark2);border-left:3px solid var(--red);border-radius:0 6px 6px 0">
+          <p style="font-size:0.8rem;color:rgba(245,240,235,0.6);line-height:1.9">Recomendamos reserva com antecedência mínima de 48h. Para grupos acima de 8 pessoas, entre em contato diretamente.</p>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family:'Noto Serif JP',serif;font-size:1.4rem;font-weight:300;letter-spacing:0.1em;margin-bottom:1.5rem">Solicitar Reserva</h3>
+        <div class="contato-form">
+          <input type="text" placeholder="Nome completo">
+          <input type="email" placeholder="E-mail">
+          <input type="tel" placeholder="Telefone">
+          <select><option>Selecionar Unidade</option><option>Jardins</option><option>Vila Olímpia</option><option>Moema</option><option>Itaim Bibi</option><option>Pinheiros</option></select>
+          <input type="date" style="color-scheme:dark">
+          <select><option>Número de pessoas</option><option>1–2 pessoas</option><option>3–4 pessoas</option><option>5–8 pessoas</option><option>Grupo (8+)</option></select>
+          <textarea placeholder="Alguma observação especial?"></textarea>
+          <button class="btn-primary" style="width:100%;padding:1rem;font-size:0.75rem;letter-spacing:0.2em;border-radius:25px">Solicitar Reserva</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <button class="footer-logo" onclick="showPage('home')">Maison<span>Shairo</span></button>
+    <span class="footer-jp">日本料理</span>
+    <div class="footer-links">
+      <button class="footer-btn" onclick="showPage('home')">Início</button>
+      <button class="footer-btn" onclick="showPage('sobre')">Sobre</button>
+      <button class="footer-btn" onclick="showPage('cardapio')">Cardápio</button>
+      <button class="footer-btn" onclick="showPage('unidades')">Unidades</button>
+      <button class="footer-btn" onclick="showPage('contato')">Contato</button>
+    </div>
+    <p class="footer-copy">© 2024 MaisonShairo · Todos os direitos reservados</p>
+  </footer>
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="modal-overlay" onclick="handleModalClick(event)">
+  <div class="modal-inner">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <img id="modal-img" src="" class="modal-img" alt="">
+    <div class="modal-body">
+      <p id="modal-cat" class="modal-cat"></p>
+      <h3 id="modal-name" class="modal-name"></h3>
+      <p id="modal-price" class="modal-price"></p>
+      <p id="modal-desc" class="modal-desc"></p>
+      <p class="modal-ing-title">Ingredientes principais</p>
+      <div id="modal-ings" class="modal-ing-list"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const menuItems=[
+  {cat:'entrada',name:'Edamame Shio',jp:'枝豆',img:'https://images.unsplash.com/photo-1563245372-f21724e3856d?w=600&q=80',price:'R$ 28',desc:'Vagens de soja cozidas no vapor e temperadas com flor de sal japonês. Entrada clássica, levemente salgada e refrescante. 150g.',ings:['Soja edamame','Flor de sal','Gergelim','Limão-siciliano']},
+  {cat:'entrada',name:'Gyoza Yaki',jp:'餃子',img:'https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=600&q=80',price:'R$ 42',desc:'Dumplings grelhados recheados com carne suína e repolho, servidos com molho ponzu defumado. 6 unidades.',ings:['Carne suína','Repolho','Alho','Gengibre','Molho ponzu','Cebolinha']},
+  {cat:'entrada',name:'Harumaki Premium',jp:'春巻き',img:'https://images.unsplash.com/photo-1562802378-063ec186a863?w=600&q=80',price:'R$ 38',desc:'Rolinhos primavera crocantes recheados com camarão, cream cheese e cebola-verde. 4 unidades.',ings:['Camarão','Cream cheese','Cebola-verde','Massa de rolinho','Óleo de gergelim']},
+  {cat:'entrada',name:'Agedashi Tofu',jp:'揚げ出し豆腐',img:'https://images.unsplash.com/photo-1547592180-85f173990554?w=600&q=80',price:'R$ 34',desc:'Tofu frito levemente em caldo dashi, finalizado com cebolinha, gengibre ralado e flocos de bonito.',ings:['Tofu sedoso','Caldo dashi','Molho shoyu','Gengibre','Cebolinha','Katsuobushi']},
+  {cat:'sushi',name:'Nigiri Sake',jp:'鮭握り',img:'https://images.unsplash.com/photo-1553621042-f6e147245754?w=600&q=80',price:'R$ 52',desc:'Par de nigiris com salmão fresco premium sobre arroz temperado. 2 unidades.',ings:['Salmão premium','Arroz japonês','Vinagre de arroz','Wasabi fresco','Nori']},
+  {cat:'sushi',name:'Sashimi Moriawase',jp:'刺身盛り合わせ',img:'https://images.unsplash.com/photo-1580822184713-fc5400e7fe10?w=600&q=80',price:'R$ 98',desc:'Seleção de 12 fatias do melhor sashimi da temporada — atum, salmão, peixe branco, polvo e vieira.',ings:['Atum bluefin','Salmão atlântico','Peixe branco','Polvo','Vieira','Daikon','Shiso']},
+  {cat:'sushi',name:'Uramaki Shairo',jp:'シャイロロール',img:'https://images.unsplash.com/photo-1562802378-063ec186a863?w=600&q=80',price:'R$ 68',desc:'Roll invertido com salmão, abacate e pepino, coberto com atum e molho trufado. 8 peças.',ings:['Salmão','Atum','Abacate','Pepino japonês','Arroz shari','Óleo de trufa','Ovas tobiko']},
+  {cat:'sushi',name:'Temaki Especial',jp:'手巻き寿司',img:'https://images.unsplash.com/photo-1559410545-0bdcd187e0a6?w=600&q=80',price:'R$ 48',desc:'Cone de nori com salmão flamejado, cream cheese e cebolinha. Servido imediatamente após o preparo.',ings:['Nori','Arroz shari','Salmão flambado','Cream cheese','Cebolinha','Gergelim']},
+  {cat:'sushi',name:'Barco Omakase',jp:'おまかせ船盛り',img:'https://images.unsplash.com/photo-1611143669185-af224c5e3252?w=600&q=80',price:'R$ 320',desc:'Grand barco selecionado pelo chef com sushi, sashimi e uramaki da temporada. Para 2 a 4 pessoas.',ings:['Seleção do chef','Atum','Salmão','Camarão','Polvo','Vieira','Ouriço-do-mar']},
+  {cat:'quente',name:'Tonkotsu Shairo',jp:'豚骨ラーメン',img:'https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=600&q=80',price:'R$ 72',desc:'Ramen de caldo de osso de porco cozido 18 horas, com chashu, ovo marinado e cogumelos shitake.',ings:['Caldo tonkotsu 18h','Chashu suíno','Ovo ajitsuke','Shitake','Menma','Nori','Cebolinha']},
+  {cat:'quente',name:'Yaki Udon Ebi',jp:'焼きうどん',img:'https://images.unsplash.com/photo-1585032226651-759b368d7246?w=600&q=80',price:'R$ 65',desc:'Udon grelhado com camarões, brócolis, cenoura e molho teriyaki. Finalizado com gergelim torrado.',ings:['Udon fresco','Camarão','Brócolis','Cenoura','Molho teriyaki','Gergelim','Shichimi']},
+  {cat:'quente',name:'Teppanyaki Gyu',jp:'鉄板焼き牛',img:'https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80',price:'R$ 145',desc:'Wagyu na chapa de ferro com legumes da estação, arroz gohan e missoshiru.',ings:['Wagyu A4','Aspargos','Cogumelos','Cebola','Manteiga Hokkaido','Molho ponzu','Arroz gohan']},
+  {cat:'bebida',name:'Sake Junmai',jp:'純米酒',img:'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80',price:'R$ 45',desc:'Saquê puro de arroz da região de Niigata. Corpo médio, levemente seco. Servido frio ou morno. 180ml.',ings:['Arroz Niigata','Água de fonte','Koji','Levedo de saquê']},
+  {cat:'bebida',name:'Chá Matcha Cerimônia',jp:'抹茶',img:'https://images.unsplash.com/photo-1536935338788-846bb9981813?w=600&q=80',price:'R$ 22',desc:'Matcha de grau cerimônia da região de Uji preparado no estilo tradicional. Servido quente.',ings:['Matcha Uji cerimônia','Água 80°C','Doce wagashi']},
+  {cat:'bebida',name:'Highball Japonês',jp:'ハイボール',img:'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=600&q=80',price:'R$ 38',desc:'Whisky Suntory Toki com água gaseificada premium e casca de yuzu.',ings:['Whisky Suntory Toki','Água gaseificada','Yuzu','Gelo premium']},
+  {cat:'doce',name:'Mochi Ice Cream',jp:'もちアイスクリーム',img:'https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&q=80',price:'R$ 32',desc:'Trio de mochi artesanais recheados com sorvete de matcha, manga e morango.',ings:['Farinha de arroz glutinoso','Sorvete matcha','Sorvete manga','Sorvete morango']},
+  {cat:'doce',name:'Dorayaki Especial',jp:'どら焼き',img:'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=80',price:'R$ 28',desc:'Panquecas japonesas com anko e creme de baunilha bourbon. Servidas mornas.',ings:['Farinha especial','Ovo caipira','Mel','Anko','Baunilha bourbon','Manteiga']},
+];
+
+const units=[
+  {name:'MaisonShairo Jardins',badge:'Unidade Principal · 本店',jp:'庭',addr:'Rua Oscar Freire, 1402 — Jardins',tel:'(11) 3060-1402',email:'jardins@maisonshairo.com.br',hrs:'Ter–Dom: 12h–15h · 19h–23h',places:'Capacidade: 80 lugares + área reservada'},
+  {name:'MaisonShairo Vila Olímpia',badge:'Corporate & Fine Dining · ビジネス',jp:'企',addr:'Av. Brigadeiro Faria Lima, 2828 — Vila Olímpia',tel:'(11) 3060-2828',email:'vilaolimpia@maisonshairo.com.br',hrs:'Seg–Sex: 12h–15h · 19h–23h30',places:'Capacidade: 60 lugares + sala privativa'},
+  {name:'MaisonShairo Moema',badge:'Bairro & Experiência · 地域',jp:'森',addr:'Alameda dos Nhambiquaras, 630 — Moema',tel:'(11) 3060-0630',email:'moema@maisonshairo.com.br',hrs:'Qua–Dom: 12h–15h · 18h30–23h',places:'Capacidade: 70 lugares + deck externo'},
+  {name:'MaisonShairo Itaim Bibi',badge:'Lounge & Omakase · 板前',jp:'板',addr:'Rua Jerônimo da Veiga, 384 — Itaim Bibi',tel:'(11) 3060-0384',email:'itaim@maisonshairo.com.br',hrs:'Ter–Sáb: 12h–15h · 19h–00h',places:'Capacidade: 45 lugares + balcão omakase 8 lugares'},
+  {name:'MaisonShairo Pinheiros',badge:'Arte & Cultura · 文化',jp:'松',addr:'Rua dos Pinheiros, 1010 — Pinheiros',tel:'(11) 3060-1010',email:'pinheiros@maisonshairo.com.br',hrs:'Ter–Dom: 12h–16h · 19h–23h',places:'Capacidade: 55 lugares + galeria de arte japonesa'},
+];
+
+let currentUnit=0;
+const VISIBLE=3;
+
+function buildUnits(){
+  const t=document.getElementById('unitsTrack');
+  const d=document.getElementById('unitDots');
+  if(!t||!d)return;
+  t.innerHTML='';d.innerHTML='';
+  units.forEach((u,i)=>{
+    const c=document.createElement('div');
+    c.className='unit-card';
+    c.innerHTML=`
+      <div class="unit-icon-wrap" data-jp="${u.jp}">
+        <div class="unit-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+      </div>
+      <div class="unit-body">
+        <h3 class="unit-name">${u.name}</h3>
+        <span class="unit-badge">${u.badge}</span>
+        <div class="unit-info">
+          <div class="unit-row"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span>${u.addr}</span></div>
+          <div class="unit-row"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>${u.hrs}</span></div>
+          <div class="unit-row"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013 5.18 2 2 0 015 3h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L9.09 10.91a16 16 0 006 6z"/></svg><span>${u.tel}</span></div>
+          <div class="unit-row"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>${u.email}</span></div>
+          <div class="unit-row"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>${u.places}</span></div>
+          <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid #2a2a2a;display:flex;justify-content:center">
+            <button onclick="showPage('contato')" style="background:var(--red);border:none;color:#fff;padding:0.7rem 2rem;font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;border-radius:20px;font-family:inherit;transition:background 0.3s;width:100%" onmouseover="this.style.background='#e74c3c'" onmouseout="this.style.background='#c0392b'">Fazer Reserva</button>
+          </div>
+        </div>
+      </div>`;
+    t.appendChild(c);
+    const dot=document.createElement('button');
+    dot.className='dot'+(i===0?' active':'');
+    dot.onclick=()=>goToUnit(i);
+    d.appendChild(dot);
+  });
+  updateSlider();
+}
+
+function updateSlider(){
+  const track=document.getElementById('unitsTrack');
+  if(!track)return;
+  const cards=track.querySelectorAll('.unit-card');
+  const w=track.parentElement.offsetWidth;
+  const gap=24;
+  const vis=window.innerWidth<900?1:VISIBLE;
+  const cardW=(w-(gap*(vis-1)))/vis;
+  cards.forEach(c=>{c.style.flex=`0 0 ${cardW}px`;c.style.minWidth='0'});
+  const max=units.length-vis;
+  if(currentUnit>max)currentUnit=Math.max(0,max);
+  if(currentUnit<0)currentUnit=0;
+  track.style.transform=`translateX(-${currentUnit*(cardW+gap)}px)`;
+  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i===currentUnit));
+}
+
+function slideUnits(dir){
+  const vis=window.innerWidth<900?1:VISIBLE;
+  currentUnit=Math.max(0,Math.min(units.length-vis,currentUnit+dir));
+  updateSlider();
+}
+function goToUnit(i){currentUnit=i;updateSlider()}
+window.addEventListener('resize',updateSlider);
+
+function renderMenu(filter){
+  const g=document.getElementById('menuGrid');
+  if(!g)return;
+  g.innerHTML='';
+  menuItems.filter(i=>filter==='todos'||i.cat===filter).forEach(item=>{
+    const d=document.createElement('div');
+    d.className='menu-card';
+    d.style.cursor='pointer';
+    d.innerHTML=`
+      <div class="menu-card-img-wrap"><img class="menu-card-img" src="${item.img}" alt="${item.name}" loading="lazy"></div>
+      <div class="menu-card-body">
+        <p class="menu-card-cat">${item.jp} · ${item.cat.charAt(0).toUpperCase()+item.cat.slice(1)}</p>
+        <h4 class="menu-card-name">${item.name}</h4>
+        <p class="menu-card-desc">${item.desc.substring(0,90)}…</p>
+        <p class="menu-card-price">${item.price}</p>
+      </div>`;
+    d.addEventListener('click',()=>openModal(item));
+    g.appendChild(d);
+  });
+}
+
+function filterMenu(cat,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderMenu(cat);
+}
+
+function openModal(item){
+  document.getElementById('modal-img').src=item.img;
+  document.getElementById('modal-cat').textContent=item.jp+' · '+item.cat.charAt(0).toUpperCase()+item.cat.slice(1);
+  document.getElementById('modal-name').textContent=item.name;
+  document.getElementById('modal-price').textContent=item.price;
+  document.getElementById('modal-desc').textContent=item.desc;
+  document.getElementById('modal-ings').innerHTML=item.ings.map(i=>`<span class="ing-tag">${i}</span>`).join('');
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow='';
+}
+function handleModalClick(e){if(e.target===document.getElementById('modal'))closeModal()}
+
+function showPage(id, btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const page=document.getElementById(id);
+  if(page)page.classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  const navMap={home:'nav-home',sobre:'nav-sobre',cardapio:'nav-cardapio',unidades:'nav-unidades',contato:'nav-contato'};
+  const navEl=document.getElementById(navMap[id]);
+  if(navEl)navEl.classList.add('active');
+  window.scrollTo(0,0);
+  if(id==='cardapio')renderMenu('todos');
+  if(id==='unidades'){currentUnit=0;buildUnits();}
+}
+
+renderMenu('todos');
+</script>
+</body>
+</html>
